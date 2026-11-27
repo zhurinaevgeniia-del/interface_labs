@@ -1,6 +1,6 @@
 {
   "users": [
-    { "id": 1, "login": "demo", "password": "demo123", "name": "Демо Пользователь" }
+    { "id": 1, "login": "demo", "password": "demo123", "name": "Демо Пользователь", "group": "ИСТ-252т", "course": "2", "email": "demo@example.edu", "phone": "+7 999 999 99 99" }
   ],
   "tasks": [
     { "id": 1, "title": "Подготовить отчёт по лабораторной", "description": "Собрать скриншоты и описать выводы", "status": "in-progress", "priority": "high", "dueDate": "2026-11-10", "userId": 1 },

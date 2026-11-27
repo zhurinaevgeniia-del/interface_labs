@@ -9,7 +9,7 @@ html, body {
 }
 
 :root {
-  --color-primary: #2563eb;
+  --color-primary: #2539eb;
   --color-primary-dark: #1d4ed8;
   --color-surface: #ffffff;
   --color-border: #d9dee3;
@@ -54,4 +54,50 @@ a {
   padding: calc(var(--spacing-unit) * 3);
   color: var(--color-text-muted);
   font-size: 0.9rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+}
+
+.login-form input {
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+} 
+
+@media (min-width: 600px) {
+  .profile-card {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-field__label {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.profile-field__value {
+  font-weight: 600;
 }
