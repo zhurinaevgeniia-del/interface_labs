@@ -16,18 +16,20 @@
 
 <main class="app-main">
 
-    <nav class="tabs">
-        <button class="tab-button is-active" data-target="#tab-profile">
+    <nav aria-label="Разделы кабинета">
+        <button class="tab-button is-active" aria-pressed data-target="#tab-profile">
             Профиль
         </button>
 
-        <button class="tab-button" data-target="#tab-grades">
+        <button class="tab-button" aria-pressed data-target="#tab-grades">
             Оценки
         </button>
     </nav>
 
     <section id="tab-profile" class="tab-panel">
+
         <section class="profile-card">
+
             <div class="profile-card__avatar">
                 <span>Фото</span>
             </div>
@@ -75,5 +77,6 @@
   </footer>
 
   <script src="js/app.js" defer></script>
+  <script src="js/tabs.js" defer></script>
 </body>
 </html>
