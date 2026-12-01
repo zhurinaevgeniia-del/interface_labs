@@ -87,10 +87,23 @@ a {
   }
 }
 
+@media (min-width: 1200px) {
+  .profile-card {
+    padding: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+}
+
+
 .profile-field {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
 }
 
 .profile-field__label {
@@ -100,4 +113,24 @@ a {
 
 .profile-field__value {
   font-weight: 600;
+}
+
+.message--success { 
+  color: #00A896; 
+  font-weight: bold;
+}
+
+.message--error { 
+  color: #D64545; 
+  font-weight: bold;
+}
+
+.is-hidden {
+  display: none;
+}
+
+.tab-button.is-active {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
 }
