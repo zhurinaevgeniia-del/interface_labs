@@ -11,8 +11,25 @@ const message = document.querySelector("#login-message");
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const login = document.querySelector("#login").value;
-  const password = document.querySelector("#pwd").value;
+
+  const loginInput = document.querySelector("#login");
+  const passwordInput = document.querySelector("#pwd");
+
+  const login = loginInput.value;
+  const password = passwordInput.value;
+
+  if (login.trim() === "") {
+    loginInput.classList.add("input--error");
+  } else {
+    loginInput.classList.remove("input--error");
+  }
+
+  if (password.trim() === ""){
+    passwordInput.classList.add("input--error");
+  } else {
+    passwordInput.classList.remove("input-error");
+  }
+  
   message.textContent = validateLogin(login, password);
 
   const isSuccess = login === "ivanov" && password === "student123";

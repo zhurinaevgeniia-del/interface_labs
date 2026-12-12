@@ -134,3 +134,7 @@ a {
   color: white;
   border-color: var(--color-primary);
 }
+
+.input--error {
+  border: 1px solid red;
+}
