@@ -29,7 +29,7 @@ form.addEventListener("submit", (event) => {
   } else {
     passwordInput.classList.remove("input-error");
   }
-  
+
   message.textContent = validateLogin(login, password);
 
   const isSuccess = login === "ivanov" && password === "student123";
@@ -64,4 +64,17 @@ function getBestSubject(grades) {
         if (currentSubject.grade > bestSubject.grade) return currentSubject;
         return bestSubject;
     });
+}
+
+function getAverageGradeBySemester(grades, semester) {
+    const semesterGrades = getGradesBySemester(grades, semester);
+
+    return getAverageGrade(semesterGrades);
+}
+
+function getAverageGradeByYear(grades, fisrtSemester, secondSemester) {
+    const yearGrades = grades.filter(
+        record => record.semester === fisrtSemester || record.semester === secondSemester
+    );
+    return getAverageGrade(yearGrades);
 }
