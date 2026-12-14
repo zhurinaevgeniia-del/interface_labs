@@ -9,11 +9,24 @@ function validateLogin(login, password) {
 const form = document.querySelector(".login-form");
 const message = document.querySelector("#login-message");
 
+
+const loginInput = document.querySelector("#login");
+const passwordInput = document.querySelector("#pwd");
+
+loginInput.addEventListener("input", () => {
+    if (loginInput.value.trim() !== "") {
+        loginInput.classList.remove("input--error");
+    }
+});
+
+passwordInput.addEventListener("input", () => {
+    if (passwordInput.value.trim() !== "") {
+        passwordInput.classList.remove("input--error");
+    }
+});
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-
-  const loginInput = document.querySelector("#login");
-  const passwordInput = document.querySelector("#pwd");
 
   const login = loginInput.value;
   const password = passwordInput.value;
@@ -27,7 +40,7 @@ form.addEventListener("submit", (event) => {
   if (password.trim() === ""){
     passwordInput.classList.add("input--error");
   } else {
-    passwordInput.classList.remove("input-error");
+    passwordInput.classList.remove("input--error");
   }
 
   message.textContent = validateLogin(login, password);
