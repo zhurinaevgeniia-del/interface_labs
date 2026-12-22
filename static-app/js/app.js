@@ -16,31 +16,36 @@ const passwordInput = document.querySelector("#pwd");
 loginInput.addEventListener("input", () => {
     if (loginInput.value.trim() !== "") {
         loginInput.classList.remove("input--error");
+    } else {
+        loginInput.classList.add("input--error");
     }
 });
 
 passwordInput.addEventListener("input", () => {
     if (passwordInput.value.trim() !== "") {
         passwordInput.classList.remove("input--error");
+    } else {
+        passwordInput.classList.add("input--error");
     }
 });
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const login = loginInput.value;
-  const password = passwordInput.value;
+  const login = loginInput.value.trim();
+  const password = passwordInput.value.trim();
 
-  if (login.trim() === "") {
-    loginInput.classList.add("input--error");
-  } else {
-    loginInput.classList.remove("input--error");
-  }
+  const loginEmpty = login === "";
+  loginInput.classList.toggle("input--error", loginEmpty);
 
-  if (password.trim() === ""){
-    passwordInput.classList.add("input--error");
-  } else {
-    passwordInput.classList.remove("input--error");
+  const passwordEmpty = password === "";
+  passwordInput.classList.toggle("input--error", passwordEmpty);
+
+  if (loginEmpty || passwordEmpty) {
+    message.textContent = "Заполните оба поля";
+    message.classList.add("message--error");
+    message.classList.remove("message--success");
+    return;
   }
 
   message.textContent = validateLogin(login, password);
